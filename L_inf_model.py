@@ -145,34 +145,3 @@ def linf_model_mlp_fixed_weights(input_dim):
     out_layer.set_weights([W_out])
 
     return Model(inputs=[x1,x2], outputs=out, name="Linf_fixed_mlp")
-    # debug_model = Model(inputs=[x1, x2], outputs=[a, c, sel2, out], name="linf_debug")
-    # return debug_model
-
-# Example instantiation:
-# model_linf = linf_model_mlp_fixed_weights((144,1))
-# model_linf.summary()
-# multi_moedl = multiplication_network()
-# m_pred = multi_moedl.predict([np.array([[34.0]]), np.array([[2.0]])])
-# print(m_pred)
-# print(m_pred.flatten()[0])
-
-# def calculate_linf(x, y):
-#     x, y = x.flatten(), y.flatten()
-#     linf = np.max(np.abs(x - y))
-#     return linf
-
-# y = np.array([[[0.0],[2.5],[1.0]]])
-# x = np.array([[[0.0],[1.0],[3.0]]])
-
-# dim= x.shape[1]
-# input_shape = (dim,1)
-
-# debug_model = linf_model_mlp_fixed_weights(input_shape)
-# debug_model.summary()
-
-# a_val, c_val, sel_val, out_val = debug_model.predict([x, y])
-# print("a (absolute diffs)          :", a_val)
-# print("c (winner selector one-hot) :", c_val)
-# print("sel (a * c)                 :", sel_val)
-# print("final Linf output           :", out_val)
-# print("analytical Linf             :", calculate_linf(x, y))
